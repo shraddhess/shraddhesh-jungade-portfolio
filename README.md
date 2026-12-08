@@ -10,7 +10,8 @@ A responsive, multi-page portfolio for a Python developer, highlighting backend 
 - Responsive layout for desktop and mobile screens
 - Cross-page transitions, scroll reveals, and reduced-motion support
 - Downloadable two-page résumé PDF
-- Project details covering OTT validation, firmware automation, SevOne monitoring, and AWS hosting
+- Filterable project case studies covering OTT validation, firmware automation, SevOne monitoring, and AWS hosting
+- Self-hosted Manrope and Instrument Serif fonts
 
 ## Built with
 
