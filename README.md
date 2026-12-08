@@ -9,6 +9,8 @@ A responsive, multi-page portfolio for a Python developer, highlighting backend 
 - Dedicated Home, Experience, Projects, About, and Contact pages
 - Responsive layout for desktop and mobile screens
 - Cross-page transitions, scroll reveals, and reduced-motion support
+- Interactive workflow preview, project walkthroughs, and skill-to-project filters
+- Recruiter quick view and a transparent portfolio-assistant chat widget
 - Downloadable two-page résumé PDF
 - Filterable project case studies covering OTT validation, firmware automation, SevOne monitoring, and AWS hosting
 - Self-hosted Manrope and Instrument Serif fonts
@@ -22,6 +24,8 @@ A responsive, multi-page portfolio for a Python developer, highlighting backend 
 - Let's Encrypt and Certbot for HTTPS
 
 The site is static and has no package installation or build step.
+
+The portfolio assistant includes a limited preview mode. To connect a live model, configure the optional Python API with server-side provider credentials and proxy `/api/` through Nginx. Follow [the assistant setup guide](docs/portfolio-assistant-setup.md); never put provider keys in browser code or commit them.
 
 ## Preview locally
 

@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "name": "Shraddhesh Jungade",
+    "role": "Technology Analyst and Python developer",
+    "experience": "5+ years",
+    "location": "Pune, Maharashtra, India",
+    "employer": "Infosys",
+    "role_dates": "August 2021 to present"
+  },
+  "capabilities": {
+    "programming_and_automation": ["Python", "PyTest", "Robot Framework", "Shell", "Bash", "PowerShell"],
+    "apis_and_testing": ["REST API testing and integration", "Swagger", "Postman", "JMeter", "integration testing", "regression testing"],
+    "delivery_and_infrastructure": ["GitHub Actions", "Jenkins", "Azure DevOps", "Docker", "Linux", "SSH", "Terraform"],
+    "operations": ["SevOne NMS", "Data Insight", "SNMP", "MySQL", "Oracle", "ReportPortal", "production support"]
+  },
+  "projects": [
+    {
+      "name": "OTT streaming validation",
+      "facts": ["Built Python and PyTest validation for media delivery modules.", "Validated audio and video codecs, DASH/HLS manifests, and SCTE-35 ad markers.", "Reduced test execution time by 20%.", "Integrated REST APIs to retrieve and validate encoder configuration.", "Used Docker, ReportPortal, and Jenkins."]
+    },
+    {
+      "name": "Firmware and device automation",
+      "facts": ["Automated firmware and operating-system test cycles for 30 embedded devices using Python and Robot Framework.", "Integrated hardware-in-the-loop scripts with Jenkins and Azure DevOps.", "Validated builds and regression results; investigated Linux telemetry and hardware-to-cloud API integration issues."]
+    },
+    {
+      "name": "SevOne monitoring and AppOps",
+      "facts": ["Supported service health, metadata, and data flow across 30 global environments.", "Investigated SNMP failures, missing data, and network incidents.", "Validated IPVPN, MPLS, and GID traffic reports using MySQL, Oracle, Python, and ServiceNow."]
+    },
+    {
+      "name": "Portfolio website and AWS deployment",
+      "facts": ["Deployed a responsive static portfolio on Ubuntu EC2 with Nginx and an Elastic IP.", "Configured DNS, HTTPS with Let's Encrypt and Certbot, and automatic certificate renewal."]
+    }
+  ],
+  "contact": {
+    "email": "sjungade98@gmail.com",
+    "resume": "/resume.pdf"
+  },
+  "not_confirmed": ["Power Platform", "Power Automate", "Power Apps", "Dataverse", "Copilot Studio", "RAG architecture", "Azure AI/OpenAI services", "Azure Functions", "availability for new work", "salary expectations", "notice period"]
+}
