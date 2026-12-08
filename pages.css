@@ -56,8 +56,7 @@
 .pipeline-steps strong { font-size: 11px }
 .pipeline-steps small { margin-top: 3px; color: #b3b2c3; font: 9px var(--mono) }
 .pipeline-status { min-height: 34px; margin: 0; color: #c1c0d0; font-size: 10px; line-height: 1.6 }
-.pipeline-preview~.hero-code { margin-top: 10px }
-.home-hero .hero-art { height: 440px }
+.home-hero .hero-art { height: auto; min-height: 0 }
 .recruiter-snapshot { margin-top: 20px; border-bottom: 1px solid #e8e6e3 }
 .recruiter-snapshot>summary { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 0; cursor: pointer; list-style: none }
 .recruiter-snapshot>summary::-webkit-details-marker { display: none }
@@ -108,7 +107,7 @@
 .nav-contact{white-space:nowrap}
 .home-hero{display:block;padding:82px 0 33px;min-height:600px;overflow:hidden;background:linear-gradient(180deg,#fbfaf8 0%,#f5f4f8 100%)}
 .hero-columns{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:30px}
-.home-hero .hero-art{margin:0;height:390px}
+.home-hero .hero-art{margin:0;height:auto;min-height:0}
 .home-hero h1,.inner-hero h1{font-size:clamp(54px,6.3vw,82px);letter-spacing:-.065em;line-height:1.01;font-weight:650;margin:0 0 25px}
 .home-hero h1 em,.inner-hero h1 em{color:#6157d9;font-style:normal}
 .home-hero .lead,.inner-hero .lead{max-width:590px;color:#686a78;font-size:17px;line-height:1.75;margin:0}
