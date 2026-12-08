@@ -41,6 +41,8 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 The production site runs on an Ubuntu EC2 instance with an Elastic IP. Nginx serves the files from `/var/www/html`.
 
+For automatic deployments on every push to `main`, configure the repository secrets and EC2 access described in [the GitHub Actions deployment guide](docs/ec2-github-actions-deploy.md). The workflow copies only public site assets, validates Nginx, reloads it, and checks the live homepage.
+
 1. Copy the website files (`*.html`, `*.css`, `script.js`, and `resume.pdf`) to the Nginx document root.
 2. In the domain's DNS manager, point the root domain to the Elastic IP with an A record. Point `www` to the root domain with a CNAME record.
 3. Configure Nginx to serve the site and redirect HTTP requests to HTTPS.
