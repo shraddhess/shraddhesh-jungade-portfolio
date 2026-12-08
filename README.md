@@ -1,51 +1,35 @@
 # Shraddhesh Jungade — Developer Portfolio
 
-Live site: [shraddheshjungade.lat](https://shraddheshjungade.lat)
+[Live portfolio](https://shraddheshjungade.lat) · [Résumé](resume.pdf)
 
-A responsive, multi-page portfolio for a Python developer, highlighting backend test automation, CI/CD, embedded firmware QA, network monitoring, and a personal AWS deployment project.
+A responsive, multi-page portfolio presenting Shraddhesh Jungade’s documented work as a Technology Analyst: Python test automation, OTT streaming validation, embedded firmware QA, CI/CD, and network monitoring.
 
-## Highlights
+## What’s here
 
-- Dedicated Home, Experience, Projects, About, and Contact pages
-- Responsive layout for desktop and mobile screens
-- Cross-page transitions, scroll reveals, and reduced-motion support
-- Interactive workflow preview, project walkthroughs, and skill-to-project filters
-- Recruiter quick view and a transparent portfolio-assistant chat widget
-- Downloadable two-page résumé PDF
-- Filterable project case studies covering OTT validation, firmware automation, SevOne monitoring, and AWS hosting
-- Self-hosted Manrope and Instrument Serif fonts
+- Five pages: Home, Experience, Projects, About, and Contact.
+- Project case studies for OTT validation, firmware automation, SevOne monitoring, and this portfolio’s AWS deployment.
+- Project filters, expandable workflow walkthroughs, and links connecting skills to project evidence.
+- An illustrative OTT test-flow preview based on the profile’s REST API, Python/PyTest, ReportPortal, and Jenkins experience. It is an interface example, not a running CI/CD pipeline.
+- A recruiter summary and résumé download.
+- A portfolio assistant with conversational answers about verified work details. Preview mode answers a limited set of common questions; the optional Python API can connect a server-side OpenAI-compatible model. The live model is not enabled by this repository’s static-site deployment.
+- Responsive layouts, reduced-motion support, and locally hosted Manrope and Instrument Serif fonts.
 
-## Built with
+## Tech and deployment
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- AWS EC2 running Ubuntu and Nginx
-- Let's Encrypt and Certbot for HTTPS
+The website frontend uses HTML, CSS, and vanilla JavaScript; it has no frontend build step or package dependencies. The live site is served by Nginx on Ubuntu EC2 and uses HTTPS through Let’s Encrypt/Certbot. GitHub Actions deploys the public website files to EC2 on pushes to `main`, validates Nginx, reloads it, and checks the homepage. See [the deployment guide](docs/ec2-github-actions-deploy.md).
 
-The site is static and has no package installation or build step.
-
-The portfolio assistant includes a limited preview mode. To connect a live model, configure the optional Python API with server-side provider credentials and proxy `/api/` through Nginx. Follow [the assistant setup guide](docs/portfolio-assistant-setup.md); never put provider keys in browser code or commit them.
+The optional assistant backend is Python standard library code in `api/chat_server.py`. It is not part of the static-site deployment. To enable live AI, deploy that API separately, configure provider credentials only as server-side environment variables, and proxy `/api/` through Nginx. See [the assistant setup guide](docs/portfolio-assistant-setup.md). Never commit provider keys, SSH keys, or AWS credentials.
 
 ## Preview locally
 
-From this directory, start a small local web server:
+From the repository root, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000).
+Open [http://localhost:8000](http://localhost:8000). The static preview uses the assistant’s limited fallback answers unless its API is separately configured.
 
-## Deploy on EC2
+## Profile accuracy
 
-The production site runs on an Ubuntu EC2 instance with an Elastic IP. Nginx serves the files from `/var/www/html`.
-
-For automatic deployments on every push to `main`, configure the repository secrets and EC2 access described in [the GitHub Actions deployment guide](docs/ec2-github-actions-deploy.md). The workflow copies only public site assets, validates Nginx, reloads it, and checks the live homepage.
-
-1. Copy the website files (`*.html`, `*.css`, `script.js`, and `resume.pdf`) to the Nginx document root.
-2. In the domain's DNS manager, point the root domain to the Elastic IP with an A record. Point `www` to the root domain with a CNAME record.
-3. Configure Nginx to serve the site and redirect HTTP requests to HTTPS.
-4. Issue a domain certificate with Certbot and keep automatic certificate renewal enabled.
-
-Never commit SSH private keys, AWS credentials, or local environment files to this repository.
+Portfolio claims and assistant answers are based on the experience and project details presented on the site. The project examples describe test and integration work; they do not claim that Shraddhesh designed a production API platform or that the sample workflow is an executable deployment pipeline.

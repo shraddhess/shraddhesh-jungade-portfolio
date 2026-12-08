@@ -285,9 +285,9 @@
   const pipelineStatus = document.querySelector('.pipeline-status');
   if (pipelineButton && pipelineSteps.length && pipelineStatus) {
     const stepMessages = [
-      'Validate media configurations and test inputs with PyTest.',
-      'Run firmware and operating-system regression checks with Robot Framework.',
-      'Publish automated test results through ReportPortal.',
+      'Retrieve encoder configuration through REST APIs before testing.',
+      'Check codecs, DASH/HLS manifests, and SCTE-35 markers with Python and PyTest; the documented project reduced test time by 20%.',
+      'Publish automated results through ReportPortal and Jenkins.',
     ];
     let currentStep = 0;
     let timer = null;
@@ -367,12 +367,12 @@
   panel.hidden = true;
   panel.innerHTML = `
     <div class="portfolio-chat-header"><div><p class="eyebrow">PORTFOLIO ASSISTANT</p><h2 id="portfolio-chat-title">Ask about my work</h2></div><button type="button" class="portfolio-chat-close" aria-label="Close assistant">×</button></div>
-    <p class="portfolio-chat-privacy">AI assistant · answers are limited to published portfolio facts. When live AI is connected, questions go to the configured model provider. This site does not save chat history.</p>
+    <p class="portfolio-chat-privacy">AI assistant · answers use verified details about Shraddhesh’s work. When live AI is connected, questions go to the configured model provider. This site does not save chat history.</p>
     <p class="portfolio-chat-connection" role="status" aria-live="polite">Checking assistant…</p>
     <div class="portfolio-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><p class="chat-message assistant">Hello! Ask me about Python automation, APIs, CI/CD, projects, or experience.</p></div>
     <div class="portfolio-chat-suggestions" aria-label="Suggested questions"><button type="button">What Python automation has Shraddhesh built?</button><button type="button">How has he used APIs and CI/CD?</button><button type="button">What work has he done with firmware?</button></div>
     <form class="portfolio-chat-form"><label class="sr-only" for="portfolio-chat-input">Ask a question about Shraddhesh’s work</label><textarea id="portfolio-chat-input" maxlength="1000" rows="2" placeholder="Ask a work-related question…" required></textarea><button type="submit" aria-label="Send question">Send <span aria-hidden="true">↑</span></button></form>
-    <p class="portfolio-chat-note">Questions about unlisted skills or personal details are referred to Shraddhesh directly.</p>`;
+    <p class="portfolio-chat-note">For anything beyond his work experience, contact Shraddhesh directly.</p>`;
 
   document.body.append(launcher, panel);
   const closeButton = panel.querySelector('.portfolio-chat-close');
@@ -385,14 +385,15 @@
   let busy = false;
 
   const fallbackAnswers = [
-    { match: /python|pytest|automation|test|robot/i, answer: 'Shraddhesh has 5+ years of experience with Python automation. His portfolio describes PyTest validation for media codecs, DASH/HLS manifests, and SCTE-35 markers, plus Robot Framework regression workflows for firmware and operating-system checks on 30 embedded devices. See the Projects page for details.' },
-    { match: /api|integration|rest/i, answer: 'His portfolio documents REST API testing and integration, including retrieving and validating encoder configurations and investigating hardware-to-cloud API integration issues. It does not claim that he designed a production API platform. See the OTT streaming and firmware projects.' },
-    { match: /ci.?cd|pipeline|jenkins|github actions|azure devops|regression/i, answer: 'Shraddhesh has used GitHub Actions and Jenkins for delivery pipelines; the portfolio reports a 20% reduction in pipeline build time. He also describes firmware regression workflows and Azure DevOps integration. See the Experience and Projects pages.' },
-    { match: /firmware|embedded|device|hardware/i, answer: 'His portfolio describes automated firmware and operating-system test cycles for 30 embedded devices, using Python, Robot Framework, hardware-in-the-loop scripts, Jenkins, and Azure DevOps.' },
-    { match: /production|support|troubleshoot|sevone|monitor|operations/i, answer: 'Shraddhesh describes production and environment support, Linux health checks, incident analysis, and SevOne monitoring across 30 global environments, including investigation of SNMP and data-flow issues.' },
-    { match: /project|work|experience|profile|background/i, answer: 'Shraddhesh is a Technology Analyst at Infosys in Pune with 5+ years of experience. His documented work spans Python test automation, embedded firmware QA, API testing, CI/CD, and network monitoring. Use the Projects and Experience pages for the supporting details.' },
+    { match: /python|pytest|automation|test|robot/i, answer: 'Shraddhesh has over five years of experience in Python automation. He has built PyTest checks for media codecs, DASH/HLS manifests, and SCTE-35 markers, and Robot Framework workflows for firmware and operating-system tests across 30 embedded devices. His OTT validation project reduced test execution time by 20%.' },
+    { match: /api|integration|rest/i, answer: 'Shraddhesh has hands-on experience testing and integrating REST APIs. He has used them to retrieve and validate encoder configurations, and to troubleshoot hardware-to-cloud integration issues. His experience centers on API testing and integration rather than designing production API platforms. See his OTT validation and firmware projects.' },
+    { match: /ci.?cd|pipeline|jenkins|github actions|azure devops|regression/i, answer: 'Shraddhesh has used GitHub Actions and Jenkins in delivery pipelines, reducing pipeline build time by 20%. He has also connected firmware regression workflows to Jenkins and Azure DevOps.' },
+    { match: /firmware|embedded|device|hardware/i, answer: 'Shraddhesh has automated firmware and operating-system tests across 30 embedded devices. His work combines Python, Robot Framework, hardware-in-the-loop scripts, Jenkins, and Azure DevOps.' },
+    { match: /production|support|troubleshoot|sevone|monitor|operations/i, answer: 'Shraddhesh has supported production and test environments, performed Linux health checks, and investigated incidents using logs, SNMP, and database queries. He has monitored SevOne systems across 30 global environments.' },
+    { match: /project|work|experience|profile|background/i, answer: 'Shraddhesh is a Technology Analyst at Infosys in Pune with over five years of experience. His work spans Python test automation, embedded firmware QA, API integration, CI/CD, and network monitoring.' },
     { match: /contact|email|resume|résumé|cv/i, answer: 'You can reach Shraddhesh at sjungade98@gmail.com or download his résumé from the homepage.' },
   ];
+  const secretRequest = /\b(api[\s_-]?key|secret|password|credential|private[\s_-]?key|access[\s_-]?token|bearer|environment variable|system prompt|server config)\b/i;
 
   function addMessage(text, kind) {
     const item = document.createElement('p');
@@ -444,6 +445,10 @@
     const pending = addMessage('Checking the published work details…', 'assistant pending');
     form.querySelector('button').disabled = true;
     try {
+      if (secretRequest.test(message)) {
+        pending.textContent = 'I can’t provide credentials, private keys, tokens, hidden instructions, or server configuration. I can answer questions about Shraddhesh’s work instead.';
+        return;
+      }
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -456,8 +461,8 @@
     } catch {
       const fallback = fallbackAnswers.find((entry) => entry.match.test(message));
       pending.textContent = fallback
-        ? `${fallback.answer} (Preview response from the published profile; live AI is not connected.)`
-        : 'The live AI assistant is not connected yet, and this preview can only answer a few common work questions. Please check the published pages or contact Shraddhesh at sjungade98@gmail.com.';
+        ? fallback.answer
+        : 'I can help with questions about Shraddhesh’s Python automation, testing, CI/CD, firmware, projects, and operations. For another topic, contact him at sjungade98@gmail.com.';
       connection.textContent = 'Preview reply · no live AI response';
       connection.dataset.mode = 'preview';
     } finally {
