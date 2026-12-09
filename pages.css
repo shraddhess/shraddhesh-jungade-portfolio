@@ -241,3 +241,42 @@
 .skill-connections{margin:0 0 28px}.skill-connections a{min-height:145px}.skill-connections b{margin-top:auto;color:var(--accent-hover)}
 .contact-topics{margin-top:8px}.contact-topics .eyebrow{margin:0 0 8px}.contact-topics h2{font-size:22px}.contact-topics>div{display:flex;flex-wrap:wrap;gap:8px}.contact-topics a{padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--accent-hover);font-size:12px;text-decoration:none}.contact-topics a:hover{background:#f5f4fb;border-color:var(--accent)}
 @media(max-width:700px){.work-map-grid,.skill-connections{grid-template-columns:1fr}.work-map-grid a,.skill-connections a{min-height:0}.skill-connections b{margin-top:4px}}
+
+
+/* Sticky navigation and larger reading text */
+.topbar{position:sticky;top:0;z-index:100;isolation:isolate;backdrop-filter:saturate(180%) blur(16px)}
+body{font-size:17px}
+.topbar nav{font-size:14px}
+.nav-links a{font-size:14px}
+.nav-contact{font-size:14px}
+.eyebrow{font-size:11px}
+.button,.text-link{font-size:14px}
+.home-hero .lead,.inner-hero .lead{font-size:19px;line-height:1.7}
+.section-heading .muted,.experience-heading .muted{font-size:15px}
+.page-card p{font-size:14px;line-height:1.75}
+.card-link{font-size:13px}
+.panel-lead{font-size:16px}
+.impact-list h3{font-size:17px}
+.impact-list p{font-size:14px}
+.stack-line p{font-size:14px}
+.page-next a{font-size:16px}
+.project-detail h2{font-size:23px}
+.project-detail-body>p{font-size:14px}
+.project-highlights{font-size:14px}
+.project-tags span{font-size:9px}
+.about-values h2{font-size:19px}
+.about-values p,.skill-card p,.background-card>p:not(.eyebrow){font-size:14px}
+.skill-card h3{font-size:17px}
+.background-card h2{font-size:20px}
+.simple-list li{font-size:12px}
+.simple-list li span{font-size:11px}
+.contact-footnote{font-size:13px}
+.proof-strip span,.skill-detail-grid p{font-size:13px}
+.skill-detail-grid h3,.work-map-grid strong,.skill-connections b{font-size:15px}
+.work-map-grid small,.skill-connections span{font-size:13px}
+.work-map-grid span,.skill-connections strong,.contact-topics .eyebrow{font-size:10px}
+.contact-topics a{font-size:14px}
+.portfolio-chat-suggestions button{font-size:11px}
+.contact-option strong{font-size:clamp(17px,2.5vw,24px)}
+@media(max-width:800px){.nav-links a{font-size:13px}}
+@media(max-width:590px){.nav-links a{font-size:13px}.home-hero .lead,.inner-hero .lead{font-size:17px}.button,.text-link{font-size:13px}}
